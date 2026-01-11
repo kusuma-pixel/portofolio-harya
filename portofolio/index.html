@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harya Kusuma | Portfolio</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Font & Icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ===============================
+   NAV BAR SOLID ELECTRIC
+================================ */
+.nav-electric {
+  position: relative;
+  background: #030712; /* solid gelap */
+  border-bottom: 3px solid #3b82f6; /* BIRU SOLID */
+}
+
+/* garis accent bawah kedua */
+.nav-electric::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #4f46e5,
+    #06b6d4
+  );
+}
+
+/* ===============================
+   NAV LINK
+================================ */
+.nav-link {
+  position: relative;
+  color: #e5e7eb;
+  font-weight: 500;
+  padding-bottom: 6px;
+  transition: color .25s ease;
+}
+
+/* underline SOLID */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: #3b82f6; /* solid */
+  transition: width .25s ease;
+}
+
+.nav-link:hover {
+  color: #3b82f6;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ===============================
+   GLOBAL RESET & BASE
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #020617;
+  color: #e5e7eb;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+#hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===============================
+   ELECTRIC PROFILE EFFECT
+================================ */
+.electric-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Foto profil */
+.profile-img {
+  position: relative;
+  z-index: 10;
+  background: #000;
+}
+
+/* Ring listrik */
+.electric-ring {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.7);
+  box-shadow:
+    0 0 20px rgba(59, 130, 246, 0.6),
+    0 0 40px rgba(59, 130, 246, 0.5),
+    0 0 80px rgba(59, 130, 246, 0.4);
+  animation: electricPulse 3s infinite linear;
+  z-index: 2;
+}
+
+/* Ring blur */
+.electric-ring.blur {
+  filter: blur(12px);
+  opacity: 0.6;
+  animation: electricPulse 4s infinite reverse linear;
+}
+
+/* Flash petir */
+.lightning {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(
+    circle,
+    rgba(96, 165, 250, 0.9) 0%,
+    rgba(59, 130, 246, 0.5) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  animation: lightningFlash 2.8s infinite;
+  z-index: 1;
+}
+
+/* ===============================
+   HERO TEXT
+================================ */
+.hero-title {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-role {
+  margin-top: 0.5rem;
+  color: #60a5fa;
+  font-size: 1.1rem;
+}
+
+.hero-desc {
+  max-width: 550px;
+  margin-top: 1rem;
+  color: #9ca3af;
+}
+
+/* ===============================
+   SECTION BASE
+================================ */
+section {
+  padding: 5rem 1.5rem;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+}
+
+.section-sub {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  color: #9ca3af;
+}
+
+/* ===============================
+   CARD / BOX
+================================ */
+.card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 20px 40px rgba(59,130,246,0.2);
+}
+
+/* ===============================
+   SKILLS / TECH STACK
+================================ */
+.skill-badge {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+  font-size: 0.85rem;
+  border: 1px solid rgba(59,130,246,0.3);
+  margin: 0.3rem;
+}
+
+/* ===============================
+   BUTTON
+================================ */
+.btn-primary {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(59,130,246,0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 35px rgba(59,130,246,0.6);
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #94a3b8;
+  border-top: 1px solid rgba(148,163,184,0.08);
+}
+
+/* ===============================
+   ANIMATION
+================================ */
+@keyframes electricPulse {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes lightningFlash {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  75% {
+    opacity: 0.4;
+  }
+  78% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 640px) {
+  .electric-ring {
+    width: 150px;
+    height: 150px;
+  }
+
+  .lightning {
+    width: 180px;
+    height: 180px;
+  }
+
+  section {
+    padding: 4rem 1.2rem;
+  }
+}
+</style>
+</head>
+
+<body class="bg-gray-950 text-gray-200 font-sans">
+
+<!-- HERO -->
+<section id="hero"
+  class="min-h-screen flex flex-col justify-center items-center text-center px-6
+         bg-gradient-to-br from-gray-900 via-gray-950 to-black">
+
+  <!-- FOTO PROFIL + PETIR -->
+  <div class="electric-wrap">
+  <div class="electric-ring"></div>
+  <div class="electric-ring blur"></div>
+  <div class="lightning"></div>
+
+  <img
+    src="assets/img/profil/profil.jpeg"
+    class="profile-img w-36 h-36 rounded-full object-cover
+           border-4 border-blue-500 shadow-2xl
+           hover:scale-110 transition duration-500"
+  >
+</div>
+
+
+  <!-- NAMA -->
+  <h1 class="text-4xl md:text-5xl font-bold text-white">
+    Harya Kusuma
+  </h1>
+
+  <!-- ROLE -->
+  <p class="mt-3 text-blue-400 text-lg">
+    Full-Stack Developer • Automation • Security Tools
+  </p>
+
+  <!-- DESKRIPSI -->
+  <p class="max-w-xl mt-5 text-gray-400">
+    Developer yang fokus pada Web App, Android, Bot Telegram, Automation,
+    Perancangan AI, dan Security Tools berbasis Python.
+  </p>
+
+</section>
+
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 glass nav-electric">
+  <ul class="flex justify-center gap-6 py-4 text-sm md:text-base">
+    <li><a href="#about" class="nav-link">Tentang</a></li>
+    <li><a href="#skills" class="nav-link">Skill</a></li>
+    <li><a href="#portfolio" class="nav-link">Project</a></li>
+    <li><a href="#contact" class="nav-link">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- ABOUT -->
+<section id="about" class="py-20 px-6 max-w-5xl mx-auto fade">
+<h2 class="text-3xl font-bold text-center mb-8">Tentang Saya</h2>
+<p class="text-gray-400 text-lg leading-relaxed text-center">
+Saya adalah developer dengan pengalaman membangun aplikasi web, Android, dan automation menggunakan Python.
+Aktif mengembangkan sistem kasir, bot Telegram, OSINT tools, security scanner, serta aplikasi Android offline.
+Saya menyukai sistem yang rapi, scalable, dan memiliki UI profesional.
+</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-20 bg-gray-900 px-6 fade">
+<h2 class="text-3xl font-bold text-center mb-12">Keahlian Utama</h2>
+
+<div class="grid md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+
+<div class="glass p-6 rounded-xl text-center">
+<i class="fas fa-code text-blue-400 text-4xl mb-4"></i>
+<h3 class="font-semibold">Web Development</h3>
+<p class="text-gray-400 mt-2 text-sm">HTML, CSS, JS, Tailwind, Flask</p>
+</div>
+
+<div class="glass p-6 rounded-xl text-center">
+<i class="fas fa-robot text-blue-400 text-4xl mb-4"></i>
+<h3 class="font-semibold">Bot Telegram</h3>
+<p class="text-gray-400 mt-2 text-sm">Automation, API, Crypto Bot</p>
+</div>
+
+<div class="glass p-6 rounded-xl text-center">
+<i class="fas fa-shield-halved text-blue-400 text-4xl mb-4"></i>
+<h3 class="font-semibold">Security Tools</h3>
+<p class="text-gray-400 mt-2 text-sm">OSINT, Scanner, Report PDF</p>
+</div>
+
+<div class="glass p-6 rounded-xl text-center">
+<i class="fas fa-mobile-screen text-blue-400 text-4xl mb-4"></i>
+<h3 class="font-semibold">Android App</h3>
+<p class="text-gray-400 mt-2 text-sm">Java, Kivy, APK Offline</p>
+</div>
+
+</div>
+</section>
+
+<!-- SERTIFIKAT -->
+<section id="certificate" class="py-20 px-4 bg-gray-950">
+
+  <h3 class="text-2xl md:text-3xl font-semibold text-center mb-12 text-white">
+    Sertifikat & Achievement
+  </h3>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+
+    <!-- Sertifikat 1 -->
+    <div class="glass rounded-2xl p-4">
+      <div class="bg-black/40 rounded-xl p-3">
+        <img
+          src="assets/img/sertifikat/sertifikat1.png"
+          class="w-full h-52 object-contain"
+          alt="Full Stack Developer"
+        >
+      </div>
+      <div class="mt-4 text-center">
+        <h4 class="text-sm font-medium text-white">
+          Cloud Computing Fundamentals
+        </h4>
+        <p class="text-gray-400 text-xs mt-1">
+          KOMDIGI • Cloud Infrastructure & Services
+        </p>
+      </div>
+    </div>
+
+    <!-- Sertifikat 2 -->
+    <div class="glass rounded-2xl p-4">
+      <div class="bg-black/40 rounded-xl p-3">
+        <img
+          src="assets/img/sertifikat/sertifikat2.png"
+          class="w-full h-52 object-contain"
+          alt="Python Automation"
+        >
+      </div>
+      <div class="mt-4 text-center">
+        <h4 class="text-sm font-medium text-white">
+          Ethical Hacker for Dummies
+        </h4>
+        <p class="text-gray-400 text-xs mt-1">
+          Micro Skill – Digital Talent Scholarship 2025
+        </p>
+      </div>
+    </div>
+
+    <!-- Sertifikat 3 -->
+    <div class="glass rounded-2xl p-4">
+      <div class="bg-black/40 rounded-xl p-3">
+        <img
+          src="assets/img/sertifikat/sertifikat3.png"
+          class="w-full h-52 object-contain"
+          alt="Cyber Security"
+        >
+      </div>
+      <div class="mt-4 text-center">
+        <h4 class="text-sm font-medium text-white">
+          Penerapan Data Science dengan Microsoft Fabric
+        </h4>
+        <p class="text-gray-400 text-xs mt-1">
+          Dicoding Academy
+        </p>
+      </div>
+    </div>
+
+    <!-- Sertifikat 4 -->
+    <div class="glass rounded-2xl p-4">
+      <div class="bg-black/40 rounded-xl p-3">
+        <img
+          src="assets/img/sertifikat/sertifikat4.png"
+          class="w-full h-52 object-contain"
+          alt="Android Development"
+        >
+      </div>
+      <div class="mt-4 text-center">
+        <h4 class="text-sm font-medium text-white">
+          Generative AI with Microsoft Azure
+        </h4>
+        <p class="text-gray-400 text-xs mt-1">
+          Dicoding Academy • Gen AI & Cloud Platform
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="py-20 px-6 fade">
+  <h2 class="text-3xl font-bold text-center mb-4">Project Utama</h2>
+  <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
+    Project yang saya kembangkan berfokus pada automation, AI, security,
+    dan data processing berbasis Python & Telegram.
+  </p>
+
+  <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-3 max-w-6xl mx-auto">
+
+    <!-- BOT TELEGRAM CRYPTO -->
+    <div class="glass rounded-xl p-6 text-center hover:scale-105 transition">
+      <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center
+                  rounded-full bg-blue-500/10 text-blue-400 text-3xl">
+        <i class="fas fa-robot"></i>
+      </div>
+      <h3 class="font-semibold text-lg text-white">
+        Bot Telegram Sinyal Crypto
+      </h3>
+      <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+        Bot Telegram untuk analisis harga crypto real-time, sinyal buy/sell,
+        indikator teknikal, chart candlestick, dan notifikasi otomatis.
+      </p>
+      <div class="flex flex-wrap justify-center gap-2 mt-4 text-xs">
+        <span class="px-2 py-1 bg-blue-500/10 text-blue-400 rounded">Python</span>
+        <span class="px-2 py-1 bg-blue-500/10 text-blue-400 rounded">Telegram API</span>
+        <span class="px-2 py-1 bg-blue-500/10 text-blue-400 rounded">Binance</span>
+        <span class="px-2 py-1 bg-blue-500/10 text-blue-400 rounded">Automation</span>
+      </div>
+    </div>
+
+    <!-- METADATA SCANNER -->
+    <div class="glass rounded-xl p-6 text-center hover:scale-105 transition">
+      <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center
+                  rounded-full bg-purple-500/10 text-purple-400 text-3xl">
+        <i class="fas fa-image"></i>
+      </div>
+      <h3 class="font-semibold text-lg text-white">
+        Scanner Metadata Foto
+      </h3>
+      <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+        Aplikasi untuk membaca metadata foto (EXIF), menampilkan informasi tersembunyi,
+        riwayat scan, serta ekspor data. Tersedia versi desktop & APK Android.
+      </p>
+      <div class="flex flex-wrap justify-center gap-2 mt-4 text-xs">
+        <span class="px-2 py-1 bg-purple-500/10 text-purple-400 rounded">Python</span>
+        <span class="px-2 py-1 bg-purple-500/10 text-purple-400 rounded">Kivy</span>
+        <span class="px-2 py-1 bg-purple-500/10 text-purple-400 rounded">Buildozer</span>
+        <span class="px-2 py-1 bg-purple-500/10 text-purple-400 rounded">EXIF</span>
+      </div>
+    </div>
+
+    <!-- SECURITY / OBFUSCATION -->
+    <div class="glass rounded-xl p-6 text-center hover:scale-105 transition">
+      <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center
+                  rounded-full bg-red-500/10 text-red-400 text-3xl">
+        <i class="fas fa-shield-halved"></i>
+      </div>
+      <h3 class="font-semibold text-lg text-white">
+        Encode & Obfuscation Code
+      </h3>
+      <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+        Pengamanan source code menggunakan teknik encoding, obfuscation,
+        dan abuse logic untuk mencegah reverse engineering.
+      </p>
+      <div class="flex flex-wrap justify-center gap-2 mt-4 text-xs">
+        <span class="px-2 py-1 bg-red-500/10 text-red-400 rounded">Python</span>
+        <span class="px-2 py-1 bg-red-500/10 text-red-400 rounded">Security</span>
+        <span class="px-2 py-1 bg-red-500/10 text-red-400 rounded">Obfuscation</span>
+        <span class="px-2 py-1 bg-red-500/10 text-red-400 rounded">CLI</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 bg-gray-900 px-6 fade">
+<h2 class="text-3xl font-bold text-center mb-10">Kontak</h2>
+
+<div class="max-w-xl mx-auto text-center">
+<p class="text-gray-400 mb-6">
+Terbuka untuk kerja sama, project freelance, maupun diskusi teknologi.
+</p>
+
+<div class="flex justify-center gap-6 text-3xl text-blue-400">
+  <a href="https://github.com/kusuma-pixel" target="_blank" aria-label="GitHub">
+    <i class="fab fa-github"></i>
+  </a>
+
+  <a href="https://instagram.com/ar_2700p" target="_blank" aria-label="Instagram">
+    <i class="fab fa-instagram"></i>
+  </a>
+
+  <a href="mailto:haryakusuma888@gmail.com" aria-label="Email">
+    <i class="fas fa-envelope"></i>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center py-6 text-gray-500 text-sm">
+© 2026 Harya Kusuma • Built with Tailwind
+</footer>
+
+<script>
+const els = document.querySelectorAll('.fade');
+window.addEventListener('scroll', () => {
+  els.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
